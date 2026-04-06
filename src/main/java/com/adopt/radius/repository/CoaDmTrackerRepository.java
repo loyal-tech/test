@@ -1,0 +1,17 @@
+package com.adopt.radius.repository;
+
+import com.adopt.radius.aaa.data.CoaDmTracker;
+import com.adopt.radius.entity.Customers;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface CoaDmTrackerRepository extends JpaRepository<CoaDmTracker, Long> {
+
+    boolean existsByCauseAndCustpackageid(String cause, Integer cprId);
+    boolean existsByCauseAndCustpackageidAndTimeBasePolicyId(String cause, Integer cprId, String timeBasePolicyId);
+
+    boolean existsByCauseAndCustpackageidAndStrAcctSessionId(String cause, Integer cprId, String strAcctSessionId);
+
+    boolean existsByCauseAndCustpackageidAndTimeBasePolicyIdAndStrAcctSessionId(String cause, Integer cprId, String timeBasePolicyId, String strAcctSessionId);
+}
